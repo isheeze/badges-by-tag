@@ -26,6 +26,11 @@ api_version = "2026-04"
   customer_data_request_url = "https://badges-by-tag.onrender.com/webhooks/customers/data_request"
   shop_deletion_url = "https://badges-by-tag.onrender.com/webhooks/shop/redact"
 
+[network_access]
+# The theme app extension only loads its own assets from Shopify's CDN and makes
+# no requests to outside servers, so no external sources are needed.
+allowed_sources = [ ]
+
 [auth]
 redirect_urls = [ "https://badges-by-tag.onrender.com/auth/callback" ]
 
