@@ -3,7 +3,7 @@
 client_id = "596a055d2bc391bf5bff8f6bda528f5c"
 name = "UltraTalent - Badges by Tag"
 handle = "ultratalent-badges-by-tag"
-application_url = "https://badges-by-tag.onrender.com"
+application_url = "https://badges-by-tagbadges-by-tag.onrender.com"
 embedded = true
 
 [access_scopes]
@@ -22,9 +22,9 @@ api_version = "2026-04"
   topics = [ "app/scopes_update" ]
 
   [webhooks.privacy_compliance]
-  customer_deletion_url = "https://badges-by-tag.onrender.com/webhooks/customers/redact"
-  customer_data_request_url = "https://badges-by-tag.onrender.com/webhooks/customers/data_request"
-  shop_deletion_url = "https://badges-by-tag.onrender.com/webhooks/shop/redact"
+  customer_deletion_url = "https://badges-by-tagbadges-by-tag.onrender.com/webhooks/customers/redact"
+  customer_data_request_url = "https://badges-by-tagbadges-by-tag.onrender.com/webhooks/customers/data_request"
+  shop_deletion_url = "https://badges-by-tagbadges-by-tag.onrender.com/webhooks/shop/redact"
 
 [network_access]
 # The theme app extension only loads its own assets from Shopify's CDN and makes
@@ -32,7 +32,7 @@ api_version = "2026-04"
 allowed_sources = [ ]
 
 [auth]
-redirect_urls = [ "https://badges-by-tag.onrender.com/auth/callback" ]
+redirect_urls = [ "https://badges-by-tagbadges-by-tag.onrender.com/auth/callback" ]
 
 [build]
 automatically_update_urls_on_dev = true

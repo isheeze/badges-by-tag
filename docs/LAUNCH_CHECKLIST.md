@@ -4,8 +4,8 @@ Use this before submitting the public Shopify app for review.
 
 ## Required production settings
 
-- Confirm `shopify.app.toml` uses the deployed app URL: `https://badges-by-tag.onrender.com`.
-- Set `SHOPIFY_APP_URL=https://badges-by-tag.onrender.com`.
+- Confirm `shopify.app.toml` uses the deployed app URL: `https://badges-by-tagbadges-by-tag.onrender.com`.
+- Set `SHOPIFY_APP_URL=https://badges-by-tagbadges-by-tag.onrender.com`.
 - Set `SUPPORT_EMAIL=badgesbytag@gmail.com`.
 - Set `PRIVACY_POLICY_URL=https://badges-by-tag.netlify.app/privacy`.
 - Set `TERMS_URL=https://badges-by-tag.netlify.app/terms`.
