@@ -12,11 +12,26 @@ import {
   within,
 } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { URLSearchParams as NodeURLSearchParams } from "node:url";
 
-// jsdom and Node each bring their own URLSearchParams; React Router builds a Node
-// Request, which only accepts Node's. jsdom's Blob also lacks text().
-globalThis.URLSearchParams = NodeURLSearchParams;
+// jsdom and Node each bring their own URLSearchParams, and Node's Request only accepts
+// its own (which one wins differs between Node 20 and 22). React Router submits forms as
+// URLSearchParams, so send them to Request as the equivalent urlencoded string instead.
+// jsdom's Blob also lacks text().
+const NodeRequest = globalThis.Request;
+globalThis.Request = class TestRequest extends NodeRequest {
+  constructor(input, init) {
+    if (init?.body && init.body.constructor?.name === "URLSearchParams") {
+      const headers = new Headers(init.headers);
+      if (!headers.has("Content-Type"))
+        headers.set(
+          "Content-Type",
+          "application/x-www-form-urlencoded;charset=UTF-8",
+        );
+      init = { ...init, headers, body: init.body.toString() };
+    }
+    super(input, init);
+  }
+};
 if (!Blob.prototype.text) {
   Blob.prototype.text = function text() {
     return new Promise((resolve, reject) => {
