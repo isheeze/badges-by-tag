@@ -6,6 +6,7 @@ import { authenticate } from "../shopify.server";
 export const loader = async ({ request }) => {
   const { getBadgeMappings } = await import("../lib/badge-metafields.server.js");
   const { getActivePlan, FREE_BADGE_LIMIT, BILLING_ENABLED } = await import("../lib/billing.server.js");
+  const { getPublishedTheme, buildThemeEditorLinks } = await import("../lib/theme.server.js");
   const { admin, billing, session } = await authenticate.admin(request);
   const [mappings, publishedTheme, plan] = await Promise.all([
     getBadgeMappings(admin),
@@ -28,30 +29,6 @@ export const loader = async ({ request }) => {
     },
   };
 };
-
-async function getPublishedTheme(admin) {
-  const response = await admin.graphql(
-    `#graphql
-    query PublishedTheme {
-      themes(first: 20) {
-        nodes { id name role }
-      }
-    }`,
-  );
-  const result = await response.json();
-  const themes = result?.data?.themes?.nodes ?? [];
-  return themes.find((theme) => theme.role === "MAIN") ?? null;
-}
-
-function buildThemeEditorLinks(shopDomain, apiKey) {
-  const blockId = `${apiKey}/product-badges`;
-  const base = `https://${shopDomain}/admin/themes/current/editor`;
-
-  return {
-    home: `${base}?${new URLSearchParams({ template: "index", addAppBlockId: blockId, target: "newAppsSection" }).toString()}`,
-    product: `${base}?${new URLSearchParams({ template: "product", addAppBlockId: blockId, target: "mainSection" }).toString()}`,
-  };
-}
 
 function Step({ complete, title, children, action, status }) {
   return (

@@ -1,0 +1,6 @@
+# Used by CI: `shopify theme check --path extensions/theme-app-extension -C .theme-check.yml`.
+# Kept outside the extension folder so it is not uploaded with the extension.
+extends: theme-check:theme-app-extension
+OrphanedSnippet:
+  # False positive: Theme Check does not follow `render` calls from app blocks into snippets.
+  enabled: false

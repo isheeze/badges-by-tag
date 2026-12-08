@@ -8,7 +8,7 @@ Built for Shopify is evaluated after the public app is live and has merchant act
 - Primary workflows are inside Shopify admin: onboarding, badge management, pricing, and support.
 - No manual shop-domain entry is shown in the app UI.
 - App uses GraphQL Admin API requests for Shopify data.
-- App requests only the `read_themes` access scope.
+- App requests only `read_themes` (theme editor links) and `write_files` (badge image uploads).
 - Mandatory privacy webhooks are implemented and configured.
 - Billing uses Shopify Billing API when `BILLING_ENABLED=1`.
 - Merchants can upgrade to Pro and downgrade to Free from the app.

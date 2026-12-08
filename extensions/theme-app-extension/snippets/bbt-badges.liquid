@@ -1,0 +1,40 @@
+{% comment %}
+  Draws every badge whose tag matches the product, in mapping order, up to display_limit.
+  Params: product, mappings, display_limit, font_size.
+{% endcomment %}
+{%- liquid
+  assign product_tags = product.tags | join: ',' | downcase | split: ','
+  assign rendered_count = 0
+-%}
+{%- for mapping in mappings -%}
+  {%- if rendered_count >= display_limit -%}
+    {%- break -%}
+  {%- endif -%}
+
+  {%- liquid
+    assign mapping_tag = mapping.tag | strip | downcase
+    assign mapping_label = mapping.label | strip
+    assign tag_matched = false
+  -%}
+
+  {%- if mapping_tag != blank and mapping_label != blank -%}
+    {%- for product_tag in product_tags -%}
+      {%- assign normalized_product_tag = product_tag | strip -%}
+      {%- if normalized_product_tag == mapping_tag -%}
+        {%- assign tag_matched = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if tag_matched -%}
+    {%- render 'bbt-badge', mapping: mapping, font_size: font_size -%}
+    {%- assign rendered_count = rendered_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if rendered_count == 0 and request.design_mode -%}
+  <div class="bbt-empty bbt-empty--inside">
+    This product does not have a tag that matches a saved badge.
+  </div>
+{%- endif -%}
