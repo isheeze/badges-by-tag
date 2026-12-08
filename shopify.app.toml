@@ -1,14 +1,15 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "596a055d2bc391bf5bff8f6bda528f5c"
-name = "UltraTalent - Badges by Tag"
+name = "Badges by Tag"
 handle = "ultratalent-badges-by-tag"
 application_url = "https://badges-by-tagbadges-by-tag.onrender.com"
 embedded = true
 
 [access_scopes]
 # read_themes: detect the live theme and build theme editor deep links.
-scopes = "read_themes"
+# write_files: upload badge images to the store's Shopify Files (Content > Files).
+scopes = "read_themes,write_files"
 
 [webhooks]
 api_version = "2026-04"

@@ -4,6 +4,7 @@ import { ServerRouter } from "react-router";
 import { createReadableStreamFromReadable } from "@react-router/node";
 import { isbot } from "isbot";
 import { addDocumentResponseHeaders } from "./shopify.server";
+import { logError } from "./lib/log.server";
 
 export const streamTimeout = 5000;
 
@@ -39,7 +40,7 @@ export default async function handleRequest(
         },
         onError(error) {
           responseStatusCode = 500;
-          console.error(error);
+          logError({ error, request, context: { phase: "render" } });
         },
       },
     );
@@ -48,4 +49,10 @@ export default async function handleRequest(
     // React has enough time to flush down the rejected boundary contents
     setTimeout(abort, streamTimeout + 1000);
   });
+}
+
+// Called by React Router for uncaught loader and action errors.
+export function handleError(error, { request }) {
+  if (request?.signal?.aborted) return;
+  logError({ error, request, context: { phase: "loader-or-action" } });
 }

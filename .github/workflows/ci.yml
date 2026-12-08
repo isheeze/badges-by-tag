@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, test, build, theme check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests with coverage (fails under 80%)
+        run: npm run test:coverage
+
+      - name: Build
+        run: npm run build
+
+      - name: Theme check (app extension)
+        run: npm run theme-check
+
+      - name: Extension size budget (JS + CSS under 20 KB)
+        run: |
+          total=$(cat extensions/theme-app-extension/assets/*.js extensions/theme-app-extension/assets/*.css | wc -c)
+          echo "Extension assets: ${total} bytes"
+          test "$total" -lt 20480
